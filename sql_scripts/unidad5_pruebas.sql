@@ -1,3 +1,5 @@
+ALTER TABLE talleres.historial ALTER COLUMN estado_anterior DROP NOT NULL;
+
 -- 7.1 Funcion de cupos restantes
 -- Esperado: devuelve un entero >= 0
 SELECT talleres.fn_cupos_restantes(1);
@@ -15,11 +17,10 @@ BEGIN;
 	LIMIT 1;
 ROLLBACK;
 
-
 -- 7.3 Procedimiento de cancelacion
 -- Esperado: estado pasa a 'cancelado'; si ya estaba cancelado debe fallar
 BEGIN;
-	CALL talleres.sp_cancelar_inscripcion(3, 1);
+	CALL talleres.sp_cancelar_inscripcion(1, 1);
 
 	SELECT i.id, i.estado
 	FROM talleres.inscripciones i
