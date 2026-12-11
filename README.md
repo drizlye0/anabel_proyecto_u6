@@ -7,7 +7,11 @@ El menú y los mensajes están en español; el código está en inglés.
 ## Requisitos
 
 - Python 3.10+
-- Una base de datos PostgreSQL con el esquema `talleres` cargado (ver `sql_scripts/`)
+- Una base de datos PostgreSQL con el esquema `talleres` cargado. Para crearlo, ejecute `script.sql` (cambie antes `CHANGE_ME` por las contraseñas reales de los usuarios):
+
+  ```bash
+  psql -h HOST -U USER -d DATABASE -f script.sql
+  ```
 
 ## Instalación
 
@@ -76,4 +80,5 @@ Seleccione:
 | `menu_talleres.py` | Menú CLI |
 | `requirements.txt` | Dependencias de Python |
 | `.env.example` | Plantilla de conexión |
-| `sql_scripts/` | Lógica del esquema, roles y scripts de prueba |
+| `script.sql` | Script maestro: esquema, tablas, vista, datos, funciones, triggers, roles y privilegios |
+| `sql_scripts/` | Scripts originales por unidad y scripts de prueba |
